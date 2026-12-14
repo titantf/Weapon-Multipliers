@@ -1,3 +1,5 @@
+<p align="center"><a href="https://titan.tf"><img src=".github/banner.webp" alt="Weapon Multipliers: the Direct Hit rocket launcher multiplied, with its x100 stats of +2500% damage, +1600% projectile speed and -99% explosion radius" width="100%"></a></p>
+
 # Weapon Multipliers
 
 The x100, x1000 and x-1 weapon modes from titan.tf, as SourceMod plugins for Team Fortress 2. Each mode takes every weapon's stat changes and multiplies them: a +20% damage bonus becomes +2,000% on x100 and +20,000% on x1000. x-1 flips them, so upsides turn into downsides and downsides into upsides.
@@ -79,6 +81,7 @@ python3 tools/make_pure.py items_game.txt x10.default.txt modes/x1000-safe/confi
 - **TF2Attributes** by FlaminSarge. Its include is in `scripting/include/tf2attributes.inc`.
 - **Updater** by GoD-Tony. Its include is in `scripting/include/updater.inc`.
 - The x100, x1000 and x-1 configs and the pure x1000 tool are by [titan.tf](https://titan.tf).
+- **Banner**: the Direct Hit icon is Valve's Team Fortress 2 art, from the [Official TF2 Wiki](https://wiki.teamfortress.com). The numbers on its card come from `modes/x100/configs/x100.default.txt`.
 
 ## Licence
 
