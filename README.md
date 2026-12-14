@@ -2,7 +2,7 @@
 
 The x100, x1000 and x-1 weapon modes from titan.tf, as SourceMod plugins for Team Fortress 2. Each mode takes every weapon's stat changes and multiplies them: a +20% damage bonus becomes +2,000% on x100 and +20,000% on x1000. x-1 flips them, so upsides turn into downsides and downsides into upsides.
 
-The plugins are built on [TF2x10](https://github.com/50DKP/TF2x10). The weapon configs are the ones titan.tf ran.
+x100 is titan.tf's own version, made by titan.tf and not a fork of another plugin. x-1 runs on the upstream [TF2x10](https://github.com/50DKP/TF2x10) plugin. The weapon configs are the ones titan.tf ran.
 
 ## Modes
 
@@ -51,7 +51,7 @@ Set these in `cfg/sourcemod/plugin.tf2x<N>.cfg`. `<N>` is 10, 100 or 1000 after 
 | `tf2x<N>_headscaling` | `1` | Players' heads grow with each head taken by a decapitation weapon such as the Eyelander. |
 | `tf2x<N>_headscalingcap` | `600.0` | Where head growth stops. `6.0` is 24 heads. |
 | `tf2x<N>_zatoichi_sheath_threshold` | `50000` | Health needed to sheathe the Half-Zatoichi. |
-| `tf2x<N>_autoupdate` | `0` | Updater support from upstream TF2x10. Leave it off: the update address points at TF2x10, not at this repo. |
+| `tf2x<N>_autoupdate` | `0` | Updater support. Leave it off: this repo has no update feed. |
 
 Admin commands:
 
@@ -73,7 +73,8 @@ python3 tools/make_pure.py items_game.txt x10.default.txt modes/x1000-safe/confi
 
 ## Credits
 
-- **TF2x10** by the 50DKP team: Wliu, original developers Isatis and InvisGhost, configs by Mr. Blue and Ultimario. [github.com/50DKP/TF2x10](https://github.com/50DKP/TF2x10)
+- **x100** is titan.tf's own version, by [titan.tf](https://titan.tf).
+- **TF2x10** by the 50DKP team: Wliu, original developers Isatis and InvisGhost, configs by Mr. Blue and Ultimario. Used for the x-1 mode. [github.com/50DKP/TF2x10](https://github.com/50DKP/TF2x10)
 - **TF2Items** by AzuiSleet and Asher Baker (asherkin), GPLv3. Its include is in `scripting/include/tf2items.inc`.
 - **TF2Attributes** by FlaminSarge. Its include is in `scripting/include/tf2attributes.inc`.
 - **Updater** by GoD-Tony. Its include is in `scripting/include/updater.inc`.
@@ -81,4 +82,4 @@ python3 tools/make_pure.py items_game.txt x10.default.txt modes/x1000-safe/confi
 
 ## Licence
 
-GPLv3, see [LICENSE](LICENSE). SourceMod plugins are distributed under the GPLv3, and the upstream code above keeps its authors' credit.
+GPLv3, see [LICENSE](LICENSE). SourceMod plugins are distributed under the GPLv3, and the third-party code above keeps its authors' credit.

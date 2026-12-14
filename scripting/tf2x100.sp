@@ -1,12 +1,11 @@
 /*
 	TF2 x100
-	
-	Current Developer: Wliu
-	Original Developers: Isatis and Invisighost
-	Config Updates: Mr. Blue and Ultimario
-	
-	Alliedmodders Thread: https://forums.alliedmods.net/showthread.php?p=2338136
-	GitHub: https://github.com/50DKP/TF2x100
+
+	titan.tf's own x100 mode: every weapon stat change multiplied by 100.
+	Not a fork of another x100 plugin.
+
+	https://titan.tf
+	https://github.com/titantf/Weapon-Multipliers
 */
 
 #pragma semicolon 1
@@ -27,12 +26,12 @@
 #pragma newdecls required
 
 #define PLUGIN_NAME			"Multiply a Weapon's Stats by 100"
-#define PLUGIN_AUTHOR		"The TF2 x100 group"
+#define PLUGIN_AUTHOR		"titan.tf"
 #define PLUGIN_VERSION		"1.7.5"
-#define PLUGIN_CONTACT		"http://steamcommunity.com/group/tf2x100/"
-#define PLUGIN_DESCRIPTION	"It's in the name! Also known as TF2 x100."
+#define PLUGIN_CONTACT		"https://titan.tf"
+#define PLUGIN_DESCRIPTION	"titan.tf's x100: every weapon stat change multiplied by 100."
 
-#define UPDATE_URL			"http://50dkp.github.io/TF2x100/addons/sourcemod/update.txt"
+#define UPDATE_URL			""  // no update feed: keep tf2x100_autoupdate at 0
 
 #define KUNAI_DAMAGE			21000
 #define DALOKOH_MAXHEALTH		8000
@@ -442,8 +441,8 @@ public Action Timer_ServerRunningx100(Handle hTimer)
 
 	SetGameDescription();
 
-	PrintToChatAll("\x01[\x07FF0000TF2\x070000FFx100\x01] Mod by \x07FF5C33UltiMario\x01 and \x073399FFMr. Blue\x01. Plugin development by \x079EC34FWliu\x01 (based off of \x0794DBFFI\x01s\x0794DBFFa\x01t\x0794DBFFi\x01s's and \x075C5C8AInvisGhost\x01's code).");
-	PrintToChatAll("\x01Join our Steam group for Hale x100, Randomizer x100 and more by typing \x05/x100group\x01!");
+	PrintToChatAll("\x01[\x07FF0000TF2\x070000FFx100\x01] titan.tf's own x100 mode.");
+	PrintToChatAll("\x01Play more at \x05titan.tf\x01, or type \x05/x100group\x01 to open it.");
 	return Plugin_Continue;
 }
 
@@ -511,8 +510,8 @@ public Action Command_GetMod(int client, int args)
 public Action Command_Group(int client, int args)
 {
 	KeyValues kv = CreateKeyValues("data");
-	kv.SetString("title", "TF2x100 Steam Group");
-	kv.SetString("msg", "http://www.steamcommunity.com/groups/tf2x100");
+	kv.SetString("title", "titan.tf");
+	kv.SetString("msg", "https://titan.tf");
 	kv.SetNum("customsvr", 1);
 	kv.SetNum("type", MOTDPANEL_TYPE_URL);
 	ShowVGUIPanel(client, "info", kv, true);
