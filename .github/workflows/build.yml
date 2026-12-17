@@ -1,3 +1,7 @@
+# Build every push and pull request; each push to main publishes a release and moves the
+# stable channel that game servers may follow (titantf/titan#60). The steps live in
+# titantf/.github .github/workflows/sourcemod-plugin.yml. Rollback: set the repository variable
+# PLUGINS_STABLE_HOLD=true, then run this workflow by hand with `promote: <older tag>`.
 name: Build
 
 on:
@@ -5,105 +9,48 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      promote:
+        description: Release tag to make the stable channel (empty = build and release)
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
-  compile:
-    name: Compile (SourceMod ${{ matrix.sm }})
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        sm: ["1.11", "1.12"]
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download SourceMod ${{ matrix.sm }}
-        run: |
-          base="https://sm.alliedmods.net/smdrop/${{ matrix.sm }}"
-          file=$(curl -fsSL "$base/sourcemod-latest-linux")
-          curl -fsSL "$base/$file" -o sm.tar.gz
-          mkdir sm && tar -xzf sm.tar.gz -C sm
-          echo "SCRIPTING=$PWD/sm/addons/sourcemod/scripting" >> "$GITHUB_ENV"
-
-      - name: Compile plugins
-        run: |
-          if [ -x "$SCRIPTING/spcomp64" ]; then spcomp="$SCRIPTING/spcomp64"; else
-            sudo dpkg --add-architecture i386
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq libc6:i386 lib32stdc++6
-            spcomp="$SCRIPTING/spcomp"
-          fi
-          mkdir -p plugins
-          for plugin in tf2x10 tf2x100 tf2x1000; do
-            "$spcomp" "scripting/$plugin.sp" \
-              -i "$SCRIPTING/include" -i scripting/include \
-              -o "plugins/$plugin.smx" -E
-          done
-          ls -l plugins
-
-      - name: Package each mode
-        if: matrix.sm == '1.12'
-        run: |
-          package() {
-            mode=$1; plugin=$2
-            out="dist/$mode"
-            mkdir -p "$out/addons/sourcemod/plugins" "$out/addons/sourcemod/configs" \
-                     "$out/addons/sourcemod/gamedata" "$out/cfg/sourcemod"
-            cp "plugins/$plugin.smx" "$out/addons/sourcemod/plugins/"
-            cp modes/$mode/configs/*.txt "$out/addons/sourcemod/configs/"
-            cp gamedata/tf2items.randomizer.txt "$out/addons/sourcemod/gamedata/"
-            cp modes/$mode/cfg/sourcemod/*.cfg "$out/cfg/sourcemod/"
-          }
-          package x100 tf2x100
-          package x1000-safe tf2x1000
-          package x1000-pure tf2x1000
-          package x-1 tf2x10
-          find dist -type f | sort
-          mkdir zips
-          for mode in x100 x1000-safe x1000-pure x-1; do
-            (cd "dist/$mode" && zip -qr "../../zips/$mode.zip" .)
-          done
-          ls -l zips
-
-      - uses: actions/upload-artifact@v4
-        if: matrix.sm == '1.12'
-        with:
-          name: multipliers
-          path: zips/
-          if-no-files-found: error
-
-  release:
-    name: Publish latest release
-    needs: [compile, configs]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+  plugin:
+    needs: configs
+    uses: titantf/.github/.github/workflows/sourcemod-plugin.yml@97a65f4506e4530a81f53ea6bc5b98afc51ccc1a # main
     permissions:
       contents: write
-    concurrency: release
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: multipliers
-          path: zips
-      - name: Replace the latest release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest zips/*.zip \
-            --target "$GITHUB_SHA" \
-            --title "Latest build" \
-            --notes "Built from $GITHUB_SHA with SourceMod 1.12. One zip per mode: unzip it into the server's tf folder."
+      id-token: write
+      attestations: write
+    with:
+      version: "1.7.5"
+      promote: ${{ inputs.promote }}
+      # The repo zip (all three plugins + gamedata) plus one zip per mode, the names the README links to.
+      copy: gamedata:addons/sourcemod/gamedata
+      package: |
+        for spec in x100:tf2x100 x1000-safe:tf2x1000 x1000-pure:tf2x1000 x-1:tf2x10; do
+          mode=${spec%%:*} plugin=${spec#*:} out=$RUNNER_TEMP/modes/${spec%%:*}
+          mkdir -p "$out/addons/sourcemod/plugins" "$out/addons/sourcemod/configs" \
+                   "$out/addons/sourcemod/gamedata" "$out/cfg/sourcemod"
+          cp "$DIST/addons/sourcemod/plugins/$plugin.smx" "$out/addons/sourcemod/plugins/"
+          cp modes/$mode/configs/*.txt "$out/addons/sourcemod/configs/"
+          cp gamedata/tf2items.randomizer.txt "$out/addons/sourcemod/gamedata/"
+          cp modes/$mode/cfg/sourcemod/*.cfg "$out/cfg/sourcemod/"
+          (cd "$out" && zip -qr "$EXTRA/$mode.zip" .)
+        done
 
   configs:
     name: Check configs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Parse every weapon config
         run: |
           python3 - <<'EOF'
