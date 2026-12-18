@@ -2,17 +2,17 @@
 {
 	"tf_weapon_bat" //Bat
 	{
-		"fire rate bonus" "0.4" //+1000% Firing Rate
+		"fire rate bonus" "0.4" //+150% Firing Rate (0.2s swing)
 		"damage bonus" "11" //+1000% Damage
 	}
 	"190" //Strange Bat
 	{
-		"fire rate bonus" "0.4" //+1000% Firing Rate
+		"fire rate bonus" "0.4" //+150% Firing Rate (0.2s swing)
 		"damage bonus" "11" //+1000% Damage
 	}
 	"660" //Festive Bat
 	{
-		"fire rate bonus" "0.4" //+1000% Firing Rate
+		"fire rate bonus" "0.4" //+150% Firing Rate (0.2s swing)
 		"damage bonus" "11" //+1000% Damage
 	}
 	"tf_weapon_bottle" //Bottle
