@@ -1,0 +1,144 @@
+# Changelog
+
+## 18 December 2026: community weapon rework
+
+Weapon changes from the community suggestions list ([Suggestions](Suggestions) and [Weapon-Strength.md](Weapon-Strength.md), by Jun, Lecubon and davidturner122). Issue [#3](../../issues/3).
+
+Everything here is a config stat from TF2's own `items_game.txt`. No plugin code changed. Stock values were checked against the game files and the TF2 source code. Parts that need plugin code are listed at the end and tracked in [#4](../../issues/4).
+
+x-1 flips every stat, so upsides become downsides. It gets the fixes, the reverts and the Pain Train swap below, not the buffs.
+
+Columns are the stat value in each mode. "pure" is rebuilt from "safe" by `tools/make_pure.py`, and every reworked line is tagged `[keep]` so pure uses the same value. A dash means no change in that mode.
+
+### Scout
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Pistol and its reskins (Scout and Engineer) | Fire rate (lower is faster) | 0.5 | 0.25 | — |
+| | Reserve ammo | 4x | 10x | — |
+| Crit-a-Cola | No longer marked for death after attacking | ✓ | ✓ | — |
+| Boston Basher, Three-Rune Blade | Hit damage | 2x | 3x | — |
+| | Swing speed, same as the bat (lower is faster) | 0.4 | 0.4 | — |
+| Flying Guillotine | Hit damage | 2x | 3x | — |
+| Pretty Boy's Pocket Pistol | Reserve ammo | 4x | 10x | — |
+| Unarmed Combat | Swing speed (lower is faster) | 0.4 | 0.4 | — |
+
+- **Bleed**: TF2 deals a fixed 4 damage per bleed tick and no stat scales it, so the buff went on the hit. The Basher and Three-Rune Blade stay at 3x because a miss hits you for half the damage, and more would kill a Scout on a miss.
+- **Crit-a-Cola** (a "maybe"): a drink cannot add damage to other weapons through stats. The chosen version removes its downside instead.
+- **Wrap Assassin**: unchanged. Its ornament has a 1000x blast radius with no damage on purpose, so any damage would reach the whole map.
+
+### Soldier
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Liberty Launcher | Rocket speed | 31x → 3x | 10x (pure 301x) → 3x | 4x → 3x |
+| Cow Mangler 5000 | Afterburn | 30x → 170x | 300x → 1700x | — |
+| Reserve Shooter | Damage | 11x | 26x | — |
+| Righteous Bison, Pomson 6000 | Damage | 6x | 26x | — |
+| | Projectile speed | 2.5x | 2.5x | — |
+| | Ignores resistances | ✓ | ✓ | — |
+| | Recharge time | 0.25x | 0.25x | — |
+| Equalizer | Damage | 6x → 9x | 510x → 780x | — |
+| Panic Attack | Fire rate (lower is faster) | 0.2 | 0.2 | — |
+| | Reload time | 0.1x | 0.1x | — |
+
+- **Liberty Launcher**: the engine caps any object's speed at 3500 units a second per axis. Faster rockets get cut on one axis and veer off. 3x is 3300, just under the cap, so the rockets fly straight again.
+- **Cow Mangler**: about 6800 afterburn per tick, inside the suggested 6000 to 7500.
+- **Bison and Pomson** (a "maybe"): the chosen version takes all four parts. 2.5x projectile speed stays under the engine cap.
+- **Equalizer**: 780x makes one full-health hit (25,350) kill a Demoman with boots (about 25,175 health).
+- **Panic Attack**: safe keeps 6x pellets to stay under the entity limit. Pure keeps its 501x pellets.
+
+### Pyro
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Backburner | Damage, so crits from behind hit hard | 6x | 26x | — |
+| Phlogistinator | Buff duration back to normal | ✓ | ✓ | ✓ |
+| Manmelter | Fire rate (lower is faster) | 0.5 | 0.25 | — |
+
+- **Backburner**: TF2 has no stat for crit damage only, so the damage stat raises every hit. Crits from behind still do 3x on top.
+- **Phlogistinator** (a "maybe"): the bar fills from damage dealt and no stat slows it. More damage would fill it faster, the opposite of the suggestion, so the chosen version only reverts the buff duration.
+- **Flare Gun** self-overheal: needs plugin code, see [#4](../../issues/4).
+- **Thermal Thruster**: unchanged. It already stomps like the Mantreads, with the same game formula. The Mantreads' damage stat does not change stomps either.
+
+### Demoman
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Eyelander, Headtaker, Nessie's Nine Iron, Festive Eyelander | Max health (the old penalty is gone) | +500 | +5000 | — |
+| | Health on kill, up to the overheal cap | +500 | +5000 | — |
+| Ullapool Caber | Explosion damage | 40x | 400x | — |
+| | Swing time | 10 s | 10 s | — |
+| | Move speed while equipped | −25% | −25% | — |
+| | Blast damage to yourself | 2x | 2x | — |
+| Pain Train | Bullet weakness becomes weakness to all damage | 11x | 101x | 2x |
+
+- **Swords**: TF2 gives a fixed 15 health per head. The chosen version gives a flat +5000 and +5000 on each kill. Per-head health and the boots rule need plugin code, see [#4](../../issues/4).
+- **Caber**: 400x the 75 blast is 30,000 at point-blank, enough for a boots Demoman, and the doubled self damage takes the user down too. It keeps its fire immunity. The slowdown applies while it is equipped, so the fire immunity stays on at all times.
+
+### Heavy
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Huo-Long Heater | Ammo drain while spun up back to stock | 400 → 4 | 4000 → 4 | — |
+| Tomislav | Spin-up and spread capped at perfect | — | pure −99 → 0 | — |
+| | Damage, matching its slower fire | 21x | 201x | — |
+| Killing Gloves of Boxing | Damage | 42x | 390x | — |
+| Fists, Apoco-Fists | Knockback | 10x less | 10x less | — |
+| | Damage | 2x | 11x | — |
+| | Swing speed (lower is faster) | 0.4 | 0.4 | — |
+
+- **KGB**: 390x the 65 base is 25,350, one hit for a boots Demoman. x100 uses 42x for the x100 boots Demoman.
+- **Fists**: knockback is cut, not removed, because the list also called it fun.
+
+### Engineer
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Frontier Justice | Damage, same as the x100 and safe shotguns | 11x | 3x | — |
+| Pomson 6000 | Same as the Bison above | | | |
+| Southern Hospitality | Hit damage | 2x | 3x | — |
+| | Swing speed, same as the wrench (lower is faster) | 0.25 | 0.25 | — |
+| Widowmaker | Metal per shot | — | 3000 → 30 | — |
+| Wrench and its reskins | Swing speed (lower is faster) | −1 → 0.25 | −19 → 0.25 | — |
+| Jag | Swing speed | — | pure −74 → 0.25 | — |
+
+### Medic
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Amputator | Health regen while active | 300 → 600 | 3000 → 6000 | — |
+| Vaccinator | Melee immunity removed | — | ✓ | — |
+
+- **Amputator**: no stat changes the taunt's heal rate, see [#4](../../issues/4).
+
+### Sniper
+
+| Weapon | Change | x100 | x1000 | x-1 |
+| --- | --- | --- | --- | --- |
+| Tribalman's Shiv | Damage penalty removed | ✓ | ✓ | — |
+| | Hit damage | 2x | 3x | — |
+
+- **Darwin's Danger Shield**: unchanged. x1000 already blocks all fire and afterburn. Real healing from fire is not possible with stats, because the game drops negative damage. See [#4](../../issues/4).
+
+### Spy
+
+No change, as the list asked.
+
+### From titan.tf's live x1000
+
+The x1000 safe config now matches what the titan.tf servers ran, plus the rework:
+
+- Stock melee reskins (Frying Pan, Saxxy, Conscientious Objector, Freedom Staff, Bat Outta Hell, Memory Maker, Ham Shank, Golden Frying Pan, Necro Smasher, Crossing Guard, Prinny Machete): slower and harder hitting, 0.32 s swing and 8x damage.
+- Soda Popper: 3x damage.
+
+### Fixes
+
+- Memory Maker had the Freedom Staff's item id (880) in every mode, so one of the two blocks was ignored. It now uses its own id, 954.
+- x100 and x-1: the Widowmaker's sentry damage stat was misspelled, so the game never applied it.
+- x-1: the Blutsauger's health regen had a stray tab inside its name, so the game never applied it.
+- x1000: the shovel's vertical swing value had 8 characters and the plugin reads at most 7. It is now −999999.
+
+### Needs plugin code
+
+Tracked in [#4](../../issues/4): bleed damage per tick, Wrap Assassin bleed, per-head sword health and the boots rule, Flare Gun self-overheal, Darwin's fire healing, Phlogistinator charge rate, stomp damage, Crit-a-Cola extra damage and the Amputator taunt heal rate.

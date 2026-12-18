@@ -12,7 +12,8 @@ the x10 change scaled a further 100 times, the same linear method TF2x10 uses:
 The pure value replaces the safe value only when it is the stronger effect in
 the same direction. Downsides, flags, item ids, particles and every stat the
 x10 config does not set stay exactly as in the safe config, and so do on/off
-flags and the stats listed in KEEP.
+flags and the stats listed in KEEP. A safe line whose comment holds [keep] is
+a deliberate balance choice and is copied as it is.
 
 Stat types come from items_game.txt (description_format and effect_type).
 
@@ -141,6 +142,8 @@ def build(types, x10, safe_text):
         elif depth == 2 and item is not None and m:
             indent, attr, gap, value, _rest = m.groups()
             src = x10.get(item, {}).get(attr.lower())
+            if "[keep]" in _rest:
+                src = None
             new = None if src is None else pure_value(attr.lower(), src, value, types)
             if new is not None:
                 report.append((item, attr, value, new))

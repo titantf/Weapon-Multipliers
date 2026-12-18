@@ -4,7 +4,7 @@
 
 The x100, x1000 and x-1 weapon modes from titan.tf, as SourceMod plugins for Team Fortress 2. Each mode takes every weapon's stat changes and multiplies them: a +20% damage bonus becomes +2,000% on x100 and +20,000% on x1000. x-1 flips them, so upsides turn into downsides and downsides into upsides.
 
-x100 is titan.tf's own version, made by titan.tf and not a fork of another plugin. x-1 runs on the upstream [TF2x10](https://github.com/50DKP/TF2x10) plugin. The weapon configs are the ones titan.tf ran.
+x100 is titan.tf's own version, made by titan.tf and not a fork of another plugin. x-1 runs on the upstream [TF2x10](https://github.com/50DKP/TF2x10) plugin. The weapon configs are the ones titan.tf runs. See [CHANGELOG.md](CHANGELOG.md) for weapon changes.
 
 ## Modes
 
@@ -12,7 +12,7 @@ x100 is titan.tf's own version, made by titan.tf and not a fork of another plugi
 | --- | --- | --- | --- |
 | x100 | `tf2x100.smx` | `configs/x100.default.txt` | Every stat change x100. |
 | x1000 safe | `tf2x1000.smx` | `configs/x1000.default.txt` | The x1000 titan.tf ran. Some stats stay lower than a true x1000 so busy maps stay under the Source entity limit, for example 78 extra stickybombs instead of 7,800. |
-| x1000 pure | `tf2x1000.smx` | `configs/x1000.default.txt` | The same weapons with those limits lifted: 255 stats move to their full x1000 value. This mode can hit the entity limit and crash the server on busy maps. |
+| x1000 pure | `tf2x1000.smx` | `configs/x1000.default.txt` | The same weapons with those limits lifted: 251 stats move to their full x1000 value. This mode can hit the entity limit and crash the server on busy maps. |
 | x-1 | `tf2x10.smx` | `configs/x10.default.txt` | Every stat change flipped. Runs on the x10 plugin with its own config. |
 
 x1000 safe and x1000 pure use the same plugin and file names, so a server runs one of them at a time.
@@ -65,7 +65,7 @@ Weapon stats live in the weapon config. Each block is a weapon class or an item 
 
 ## How x1000 pure is made
 
-`tools/make_pure.py` writes the pure config from the safe one. For each upside stat the x10 config sets, it takes the x10 change a further 100 times, the same linear method TF2x10 uses, and keeps it when it is stronger than the safe value. Downsides, on/off flags, item ids and particles stay as they are.
+`tools/make_pure.py` writes the pure config from the safe one. For each upside stat the x10 config sets, it takes the x10 change a further 100 times, the same linear method TF2x10 uses, and keeps it when it is stronger than the safe value. Downsides, on/off flags, item ids and particles stay as they are. A safe line whose comment holds `[keep]` is a deliberate balance choice, and pure copies it as it is.
 
 ```sh
 python3 tools/make_pure.py items_game.txt x10.default.txt modes/x1000-safe/configs/x1000.default.txt modes/x1000-pure/configs/x1000.default.txt --report
@@ -81,6 +81,7 @@ python3 tools/make_pure.py items_game.txt x10.default.txt modes/x1000-safe/confi
 - **TF2Attributes** by FlaminSarge. Its include is in `scripting/include/tf2attributes.inc`.
 - **Updater** by GoD-Tony. Its include is in `scripting/include/updater.inc`.
 - The x100, x1000 and x-1 configs and the pure x1000 tool are by [titan.tf](https://titan.tf).
+- **Community weapon rework** suggestions and the weapon strength list by Jun, Lecubon and davidturner122: [Suggestions](Suggestions) and [Weapon-Strength.md](Weapon-Strength.md).
 - **Banner**: the Direct Hit icon is Valve's Team Fortress 2 art, from the [Official TF2 Wiki](https://wiki.teamfortress.com). The numbers on its card come from `modes/x100/configs/x100.default.txt`.
 
 ## Licence

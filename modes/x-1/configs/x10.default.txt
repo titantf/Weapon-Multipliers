@@ -655,7 +655,7 @@
 	"36" //Blutsauger
 	{
 		"heal on hit for rapidfire" "0" //+30 Health on Hit
-		"health regen	" "20" //-20 Health per second
+		"health regen" "20" //-20 Health per second
 	}
 	"37" //Ubersaw
 	{
@@ -804,7 +804,8 @@
 	"154" //Pain Train
 	{
 		"increase player capture value" "10" //+10 Capture rate
-		"dmg taken from bullets increased" "2" //+100% Bullet vulnerability
+		"dmg taken from bullets increased" "1" //replaced by the line below (rework #3)
+		"dmg taken increased" "2" //2x damage taken from all sources (rework #3)
 	}
 	"155" //Southern Hospitality
 	{
@@ -1119,7 +1120,7 @@
 	}
 	"414" //Liberty Launcher
 	{
-		"Projectile speed increased" "4" // 300% Projectile Speed Bonus
+		"Projectile speed increased" "3" //3x rocket speed; faster rockets get clamped by the engine and veer (rework #3)
 		"centerfire projectile" "1" //Center Fire
 		"no self blast dmg" "2" //No rocket jump damage
 		"damage penalty" "0.75" //25% less damage
@@ -1263,7 +1264,7 @@
 	{
 		"mod ammo per shot" "3" //30 Ammo Per Shot (15)
 		"add onhit addammo" "100" //Add a maximum of 100 ammo on hit (75)
-		"damage bonus vs sentry target"	"2"	//100% Dmg Bonus Vs Sentry Target
+		"damage bonus bullet vs sentry target"	"2"	//100% Dmg Bonus Vs Sentry Target
 	}
 	"528" //Short Circuit
 	{
@@ -1304,7 +1305,6 @@
 	}
 	"594" //Phlogisinator
 	{
-		"increase buff duration HIDDEN" "2" //2x Buff duration
 	}
 	"595" //Manmelter
 	{
@@ -1492,7 +1492,7 @@
 		"mult decloak rate" "2.1" //10x decloak speed
 		"mult cloak rate" "2.1" //10x cloak speed
 	}
-	"880" //Stock Melee Reskin, Memory Maker
+	"954" //Stock Melee Reskin, Memory Maker
 	{
 		"fire rate bonus" "1.2" //20% faster firing speed
 		"crit kill will gib" "1" //Crit kill will gib
