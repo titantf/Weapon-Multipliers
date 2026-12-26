@@ -1,5 +1,17 @@
 # Changelog
 
+## 26 December 2026: no more freeze at the MvM upgrade station
+
+x1000 safe and pure. A player's game draws one box in the Mann vs. Machine upgrade station for each step up to a weapon's value, also far over the upgrade's limit. The recharge of -61999 on Bonk! and Crit-a-Cola made about 413,000 boxes, which very likely froze the game of a Scout who carried one (titantf/titan#2073). The new values act the same in play.
+
+| Weapon | Stat | Before | After |
+| --- | --- | --- | --- |
+| Bonk!, Crit-a-Cola | Recharge time | -61999 | 0.0001 |
+| Mad Milk, Mutated Milk, Flying Guillotine | Recharge time | -899 | 0.0001 |
+| Kritzkrieg | ÜberCharge rate | 3500x | 500x |
+| Quick-Fix | ÜberCharge rate | 1510x | 500x |
+| Natascha | Health on hit | 30,000 | 20,000 |
+
 ## 18 December 2026: community weapon rework
 
 Weapon changes from the community suggestions list ([Suggestions](Suggestions) and [Weapon-Strength.md](Weapon-Strength.md), by Jun, Lecubon and davidturner122). Issue [#3](../../issues/3).
