@@ -1,5 +1,14 @@
 # Changelog
 
+## 27 December 2026: the Eureka Effect builds again
+
+x100, x1000 safe and x1000 pure. Both stats are multipliers. Below 0 a hit with the wrench took a building apart instead of building it, and metal from packs and dispensers was taken away (titantf/titan#2901). The new values are the ones x-1 already has.
+
+| Weapon | Stat | Before | After |
+| --- | --- | --- | --- |
+| Eureka Effect | Construction rate | -6 | 0.3 |
+| Eureka Effect | Metal from pickups and dispensers | -6 | 0.5 |
+
 ## 26 December 2026: no more freeze at the MvM upgrade station
 
 x1000 safe and pure. A player's game draws one box in the Mann vs. Machine upgrade station for each step up to a weapon's value, also far over the upgrade's limit. The recharge of -61999 on Bonk! and Crit-a-Cola made about 413,000 boxes, which very likely froze the game of a Scout who carried one (titantf/titan#2073). The new values act the same in play.
