@@ -1,5 +1,14 @@
 # Changelog
 
+## 28 December 2026: the Vaccinator's fire resistance is the right way round
+
+All four modes. Fire had its two values swapped: the big resistance while healing and the small one during the charge. Now it works like bullets and blasts (titantf/titan#4085).
+
+| Weapon | Stat | x100, x1000 safe | x1000 pure | x-1 |
+| --- | --- | --- | --- | --- |
+| Vaccinator | Fire resistance while healing | 76 to 11 | 850 to 11 | 8.5 to 1 |
+| Vaccinator | Fire resistance during the charge | 11 to 76 | 11 to 850 | 1 to 8.5 |
+
 ## 27 December 2026: the Eureka Effect builds again
 
 x100, x1000 safe and x1000 pure. Both stats are multipliers. Below 0 a hit with the wrench took a building apart instead of building it, and metal from packs and dispensers was taken away (titantf/titan#2901). The new values are the ones x-1 already has.

@@ -1687,8 +1687,8 @@
 		"medigun bullet resist deployed"	"850" //pure x1000, safe build: 76
 		"medigun blast resist passive"	"11" //1000% selected passive resistance
 		"medigun blast resist deployed"	"850" //pure x1000, safe build: 76
-		"medigun fire resist passive"	"850" //pure x1000, safe build: 76
-		"medigun fire resist deployed"	"11" //1000% selected passive resistance
+		"medigun fire resist passive"	"11" //1000% selected passive resistance
+		"medigun fire resist deployed"	"850" //pure x1000, safe build: 76
 		"uber duration bonus" "30"
 	}
 	"1000" //Festive Axtinguisher
