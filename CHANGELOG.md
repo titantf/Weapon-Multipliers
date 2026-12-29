@@ -1,5 +1,13 @@
 # Changelog
 
+## 29 December 2026: the Übersaw says 100% ÜberCharge
+
+x1000 safe and pure. A charge holds at most 100%, so one hit still fills it. Only the number in the weapon text changes (titantf/titan#5090).
+
+| Weapon | Stat | Before | After |
+| --- | --- | --- | --- |
+| Übersaw, Festive Übersaw | ÜberCharge on hit | 250100% | 100% |
+
 ## 28 December 2026: the Vaccinator's fire resistance is the right way round
 
 All four modes. Fire had its two values swapped: the big resistance while healing and the small one during the charge. Now it works like bullets and blasts (titantf/titan#4085).
