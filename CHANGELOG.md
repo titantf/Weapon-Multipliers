@@ -1,5 +1,15 @@
 # Changelog
 
+## 1 January 2027: copies of a weapon have the values of the weapon
+
+x1000 safe and pure. Some copies missed a value that the other copies of the same weapon have (titantf/titan#6810, titantf/titan#6812).
+
+| Weapon | Stat | Before | After |
+| --- | --- | --- | --- |
+| Sapper (unique) | Sapper damage | 31.6 | 316 |
+| 13 painted Flame Throwers, Nostromo Napalmer, Rainblower | Airblast pushes up | 1 | 1000 |
+| Genuine Flying Guillotine | Time between shots | 1 | 0.1 |
+
 ## 1 January 2027: the Bazaar Bargain is a Sniper Rifle too
 
 x1000 safe and pure. The Bazaar Bargain had no entry, so it reloaded and fired like the plain TF2 rifle and ran out of ammo after 25 shots. Now it has the values of the stock Sniper Rifle (titantf/titan#6374).
