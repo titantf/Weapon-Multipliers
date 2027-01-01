@@ -1,5 +1,15 @@
 # Changelog
 
+## 1 January 2027: the Bazaar Bargain is a Sniper Rifle too
+
+x1000 safe and pure. The Bazaar Bargain had no entry, so it reloaded and fired like the plain TF2 rifle and ran out of ammo after 25 shots. Now it has the values of the stock Sniper Rifle (titantf/titan#6374).
+
+| Weapon | Stat | Before | x1000 safe | x1000 pure |
+| --- | --- | --- | --- | --- |
+| Bazaar Bargain | Reload time | 1 | 0.5 | -9 |
+| Bazaar Bargain | Time between shots | 1 | 0.5 | -9 |
+| Bazaar Bargain | Ammo | 1 | 1000 | 1000 |
+
 ## 29 December 2026: the Übersaw says 100% ÜberCharge
 
 x1000 safe and pure. A charge holds at most 100%, so one hit still fills it. Only the number in the weapon text changes (titantf/titan#5090).

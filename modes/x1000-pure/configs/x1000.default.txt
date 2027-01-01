@@ -1207,6 +1207,12 @@
 		"dmg bonus while half dead" "251" //+25000% Damage when <50% Health
 		"dmg penalty while half alive" "0" //-100% Damage when >50% Health
 	}
+	"402" //Bazaar Bargain
+	{
+		"faster reload rate" "-9" //pure x1000, safe build: 0.5
+		"fire rate bonus" "-9" //pure x1000, safe build: 0.5
+		"maxammo primary increased" "1000" //100x ammo
+	}
 	"404" //Persian Persuader
 	{
 		"charge recharge rate increased" "101" //+10000% Charge rate on user
