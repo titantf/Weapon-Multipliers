@@ -1,5 +1,26 @@
 # Changelog
 
+## 2 January 2027: bleed, heads, stomps and healing from fire
+
+x1000 safe and pure, plugin version 1.7.6. These changes need plugin code, as no stat of TF2 makes them ([#4](../../issues/4)). They come from the same suggestions list as the rework of 18 December.
+
+| Weapon | What | Before | After |
+| --- | --- | --- | --- |
+| Boston Basher, Three-Rune Blade, Southern Hospitality, Tribalman's Shiv, Flying Guillotine, Wrap Assassin | Bleed damage per tick | 4 | 40 |
+| Eyelander, Headtaker, Nessie's Nine Iron, Festive Eyelander | Health of each head, up to 4 heads | 15 | 5,000, so 20,000 in all |
+| The same swords with the Ali Baba's Wee Booties or the Bootlegger | Health of each head | 15 | 15 |
+| Thermal Thruster | Stomp damage | 1x | 10x, as with the Mantreads |
+| Darwin's Danger Shield | Fire from an enemy | No damage | Heals, up to 1.5 times your health |
+| Detonator, Scorch Shot | Your own flare explosion | Hurts or kills you | Full overheal, and it still throws you |
+| Amputator | Taunt healing | 25 a second | 2,500 a second more |
+| Crit-a-Cola | Damage on top of the mini-crits | 1x | 1.5x |
+| Phlogistinator | Damage that fills Mmmph | 300 | 900 |
+
+- **Heads**: the first head counts as the 5,000 health that the sword has from the start.
+- **Bleed**: every weapon with a long bleed now bleeds at once. TF2 held the first tick back until the map was as old as the bleed is long, so 5,000 seconds in the list did nothing for 83 minutes. Your own bleed after a miss with the Boston Basher or the Three-Rune Blade stays at 4 damage and ends after 5 seconds.
+- **Flare Gun, Manmelter**: no change. Their flares do not explode and never hurt the Pyro who fired them, so there is nothing to turn into health.
+- **MvM**: a server that loads an `mvm` list keeps the old Crit-a-Cola and Phlogistinator, as those are balanced against robots.
+
 ## 1 January 2027: copies of a weapon have the values of the weapon
 
 x1000 safe and pure. Some copies missed a value that the other copies of the same weapon have (titantf/titan#6810, titantf/titan#6812).
@@ -199,4 +220,4 @@ The x1000 safe config now matches what the titan.tf servers ran, plus the rework
 
 ### Needs plugin code
 
-Tracked in [#4](../../issues/4): bleed damage per tick, Wrap Assassin bleed, per-head sword health and the boots rule, Flare Gun self-overheal, Darwin's fire healing, Phlogistinator charge rate, stomp damage, Crit-a-Cola extra damage and the Amputator taunt heal rate.
+Done on 2 January 2027, see the top ([#4](../../issues/4)): bleed damage per tick, Wrap Assassin bleed, per-head sword health and the boots rule, Flare Gun self-overheal, Darwin's fire healing, Phlogistinator charge rate, stomp damage, Crit-a-Cola extra damage and the Amputator taunt heal rate.

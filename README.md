@@ -17,6 +17,8 @@ x100 is titan.tf's own version, made by titan.tf and not a fork of another plugi
 
 x1000 safe and x1000 pure use the same plugin and file names, so a server runs one of them at a time.
 
+The x1000 plugin also changes what no weapon stat can: bleed damage, health per head of the swords, stomps, healing from fire and the Amputator's taunt. The full list with the numbers is at the top of `scripting/tf2x1000/rework.sp`.
+
 ## Install
 
 You need a TF2 dedicated server with:

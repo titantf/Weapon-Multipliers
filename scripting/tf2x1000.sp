@@ -26,9 +26,11 @@
 
 #pragma newdecls required
 
+#include "tf2x1000/rework-pure.sp"
+
 #define PLUGIN_NAME			"Multiply a Weapon's Stats by 1000"
 #define PLUGIN_AUTHOR		"The TF2 x1000 group"
-#define PLUGIN_VERSION		"1.7.5"
+#define PLUGIN_VERSION		"1.7.6"
 #define PLUGIN_CONTACT		"http://steamcommunity.com/group/tf2x1000/"
 #define PLUGIN_DESCRIPTION	"It's in the name! Also known as TF2 x1000."
 
@@ -99,6 +101,8 @@ ConVar cvarCritsDiamondback;
 ConVar cvarCritsManmelter;
 ConVar cvarZatoichiSheathThreshold;
 ConVar cvarFeignDeathDuration;
+
+#include "tf2x1000/rework.sp"
 
 public Plugin myinfo =
 {
@@ -740,6 +744,7 @@ Player Connect/Disconnect & Round End
 
 public void OnClientPutInServer(int client)
 {
+	Rework_Join(client);
 	if(cvarEnabled.BoolValue)
 	{
 		ResetVariables(client);
@@ -794,6 +799,11 @@ public void TF2_OnConditionAdded(int client, TFCond condition)
 	{
 		chargeBegin[client] = GetGameTime();
 		CreateTimer(0.0, Timer_BazaarCharge, GetClientUserId(client), TIMER_REPEAT|TIMER_FLAG_NO_MAPCHANGE);
+	}
+
+	if(condition == TFCond_Taunting)
+	{
+		Rework_Taunt(client);
 	}
 
 	if(condition == TFCond_Taunting && (index == 159 || index == 433) && !vshRunning && !ff2Running && !hiddenRunning)  //Dalokohs Bar, Fishcake
@@ -958,7 +968,12 @@ public void OnGameFrame()
 {
 	for(int client = 1; client <= MaxClients; client++)
 	{
-		if(!IsValidClient(client) || !IsPlayerAlive(client))
+		if(!IsValidClient(client))
+		{
+			continue;
+		}
+		Rework_Think(client, takesHeads[client]);
+		if(!IsPlayerAlive(client))
 		{
 			continue;
 		}
@@ -1715,18 +1730,20 @@ public Action OnTakeDamage(int client, int &attacker, int &inflictor, float &dam
 		return Plugin_Continue;
 	}
 
+	Rework_BleedStart(client, attacker, weapon, damagecustom);
+	Action rework = Rework_Hit(client, attacker, weapon, damage, damagetype, damagecustom);
+	if(rework != Plugin_Continue)
+	{
+		return rework;
+	}
+
 	char classname[64];
 	if(!IsValidEntity(weapon) || !GetEdictClassname(weapon, classname, sizeof(classname)))
 	{
 		return Plugin_Continue;
 	}
-
-	if(damagecustom == TF_CUSTOM_BOOTS_STOMP)
-	{
-		damage *= 10;
-		return Plugin_Changed;
-	}
-	/*else if(damagecustom == TF_CUSTOM_CHARGE_IMPACT)
+	bool cola = Rework_Cola(client, attacker, damage);
+	/*if(damagecustom == TF_CUSTOM_CHARGE_IMPACT)
 	{
 		int heads = GetEntProp(client, Prop_Send, "m_iDecapitations");
 		if(heads > cvarHeadCap.IntValue)
@@ -1922,7 +1939,7 @@ public Action OnTakeDamage(int client, int &attacker, int &inflictor, float &dam
 			EmitSoundToAll(sound, duck, _, _, _, _, _, _, position, _, true);
 		}
 	}
-	return Plugin_Continue;
+	return cola ? Plugin_Changed : Plugin_Continue;
 }
 
 public void OnTakeDamagePost(int client, int attacker, int inflictor, float damage, int damagetype)
@@ -1932,6 +1949,7 @@ public void OnTakeDamagePost(int client, int attacker, int inflictor, float dama
 		return;
 	}
 
+	Rework_AfterHit(client, attacker);
 	if(IsValidClient(client) && IsPlayerAlive(client) && !ShouldDisableWeapons(client))
 	{
 		CheckHealthCaps(client);

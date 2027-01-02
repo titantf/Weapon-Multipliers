@@ -27,7 +27,7 @@ jobs:
       id-token: write
       attestations: write
     with:
-      version: "1.7.5"
+      version: "1.7.6"
       promote: ${{ inputs.promote }}
       # The repo zip (all three plugins + gamedata) plus one zip per mode, the names the README links to.
       copy: gamedata:addons/sourcemod/gamedata
