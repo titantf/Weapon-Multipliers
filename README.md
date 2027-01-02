@@ -75,6 +75,8 @@ python3 tools/make_pure.py items_game.txt x10.default.txt modes/x1000-safe/confi
 
 ## Credits
 
+Everybody who helped is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 - **x100** is titan.tf's own version, by [titan.tf](https://titan.tf).
 - **TF2x10** by the 50DKP team: Wliu, original developers Isatis and InvisGhost, configs by Mr. Blue and Ultimario. Used for the x-1 mode. [github.com/50DKP/TF2x10](https://github.com/50DKP/TF2x10)
 - **TF2Items** by AzuiSleet and Asher Baker (asherkin), GPLv3. Its include is in `scripting/include/tf2items.inc`.
